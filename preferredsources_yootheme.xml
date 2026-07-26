@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_PREFERREDSOURCES_YOOTHEME</name>
+    <author>Bohdan Shumylo</author>
+    <authorEmail>bshumylo@duck.com</authorEmail>
+    <authorUrl>https://github.com/bshumylo</authorUrl>
+    <creationDate>2026-07-26</creationDate>
+    <copyright>(C) 2026 Bohdan Shumylo</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE</license>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_PREFERREDSOURCES_YOOTHEME_XML_DESCRIPTION</description>
+    <namespace path="src">Bshumylo\Plugin\System\PreferredsourcesYootheme</namespace>
+    <files>
+        <folder plugin="preferredsources_yootheme">services</folder>
+        <folder>src</folder>
+        <folder>elements</folder>
+        <folder>language</folder>
+    </files>
+    <media destination="plg_system_preferredsources_yootheme" folder="media">
+        <folder>badges</folder>
+        <folder>icons</folder>
+    </media>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_preferredsources_yootheme.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_preferredsources_yootheme.sys.ini</language>
+        <language tag="uk-UA">language/uk-UA/plg_system_preferredsources_yootheme.ini</language>
+        <language tag="uk-UA">language/uk-UA/plg_system_preferredsources_yootheme.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="notice"
+                    type="note"
+                    label="PLG_SYSTEM_PREFERREDSOURCES_YOOTHEME_NOTE_LABEL"
+                    description="PLG_SYSTEM_PREFERREDSOURCES_YOOTHEME_NOTE_DESC"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
