@@ -2,15 +2,16 @@
 
 [Українською](README.uk.md)
 
+[![Release](https://img.shields.io/github/v/release/bshumylo/Google-Preferred-Sources-YOOtheme)](https://github.com/bshumylo/Google-Preferred-Sources-YOOtheme/releases/latest)
+![Joomla](https://img.shields.io/badge/Joomla-5.x%20%7C%206.x-blue)
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
+[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green)](LICENSE)
+
 A Joomla! 5 / 6 system plugin that adds a **Google "Preferred sources"** element to the [YOOtheme Pro](https://yootheme.com/page-builder) page builder. The badge links readers to the [Google source preferences tool](https://www.google.com/preferences/source) with your domain preselected, so they can mark your site as a preferred source in Google Search (Top Stories, AI Mode, AI Overviews).
 
 Reference: [Google Search Central — Preferred sources](https://developers.google.com/search/docs/appearance/preferred-sources)
 
-> Looking for a badge in plain `com_content` articles without YOOtheme Pro? Use the companion content plugin: [Google-Preferred-Sources](https://github.com/bshumylo/Google-Preferred-Sources). The two extensions are independent — see [Using both extensions](#using-both-extensions).
-
-## Why a separate extension
-
-Under a YOOtheme Pro article template the native `com_content` layouts are bypassed, so the content plugin's automatic positions (`onContentAfterTitle` / `onContentBeforeDisplay` / `onContentAfterDisplay`) only fire when the corresponding pseudo-field is mapped in the template. Placing the badge with a builder element is explicit, works on any page — not just articles — and supports dynamic content mapping.
+> Looking for a badge in plain `com_content` articles without YOOtheme Pro? Use the companion content plugin: [Joomla-Google-Preferred-Sources](https://github.com/bshumylo/Joomla-Google-Preferred-Sources). The two extensions are independent — see [Using both extensions](#using-both-extensions).
 
 ## Features
 
@@ -40,6 +41,10 @@ Without YOOtheme Pro the plugin stays completely silent — no errors, no output
 4. If the element does not show up right away, clear the YOOtheme cache (**System → Clear Cache**, or delete `templates/yootheme/cache`).
 
 The plugin itself has no settings — everything is configured on the element.
+
+## Updates
+
+Joomla offers new releases in **System → Update → Extensions** (click **Check for Updates**). The release notes are available from the changelog button in **System → Manage → Extensions**. The update server is [`update.xml`](update.xml) and the notes come from [`changelog.xml`](changelog.xml), both served from this repository.
 
 ## Usage
 
@@ -78,6 +83,10 @@ The wrapper also carries a static `uk-preferredsource` class for site-wide styli
 
 `plg_content_preferredsources` and this plugin are fully independent — separate code, separate media, separate settings. If both are installed **and** the content plugin has an automatic position **and** your YOOtheme template maps the matching pseudo-field (*After Display Title* / *Before Display Content* / *After Display Content*), the badge can appear twice. Either set the content plugin's automatic position to *Do not display automatically*, or do not map that pseudo-field.
 
+## Why a separate extension
+
+Under a YOOtheme Pro article template the native `com_content` layouts are bypassed, so the content plugin's automatic positions (`onContentAfterTitle` / `onContentBeforeDisplay` / `onContentAfterDisplay`) only fire when the corresponding pseudo-field is mapped in the template. Placing the badge with a builder element is explicit, works on any page — not just articles — and supports dynamic content mapping.
+
 ## Development
 
 ```bash
@@ -90,6 +99,8 @@ php tests/yootheme_render_test.php /path/to/yootheme_j_5.x.x.zip
 # build the installable zip into dist/
 bash build/build.sh          # or: pwsh build/build.ps1
 ```
+
+Releases are automated: push a `vX.Y.Z` tag that matches the manifest version.
 
 The integration test unpacks the YOOtheme Pro package into a throwaway site tree, boots the genuine YOOtheme container, registers the element exactly the way the plugin does, and renders a real builder layout. See [tests/README.md](tests/README.md).
 
@@ -112,6 +123,16 @@ language/{en-GB,uk-UA}/…             Joomla translations
 
 Google and the Google logo are trademarks of Google LLC. The badge artwork is provided by Google for site owners to promote the preferred-sources feature; it is bundled here unmodified. This project is not affiliated with, endorsed by, or sponsored by Google LLC or YOOtheme GmbH.
 
-## Licence
+## Changelog
 
-GNU General Public License version 2 or later — see [LICENSE](LICENSE).
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Author
+
+**Bohdan Shumylo** — [github.com/bshumylo](https://github.com/bshumylo)
+
+## License
+
+GNU General Public License v2.0 or later — see [LICENSE](LICENSE).
+
+© 2026 Bohdan Shumylo

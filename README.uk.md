@@ -1,16 +1,17 @@
 # Google Preferred Sources для YOOtheme Pro (плагін Joomla!)
 
-[In English](README.md)
+[English](README.md)
+
+[![Release](https://img.shields.io/github/v/release/bshumylo/Google-Preferred-Sources-YOOtheme)](https://github.com/bshumylo/Google-Preferred-Sources-YOOtheme/releases/latest)
+![Joomla](https://img.shields.io/badge/Joomla-5.x%20%7C%206.x-blue)
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
+[![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green)](LICENSE)
 
 Системний плагін Joomla! 5 / 6, який додає елемент **Google «Пріоритетні джерела»** до конструктора сторінок [YOOtheme Pro](https://yootheme.com/page-builder). Бейдж веде читача до [інструмента налаштування джерел Google](https://www.google.com/preferences/source) з уже підставленим доменом, щоб він міг позначити ваш сайт як пріоритетне джерело в Google Пошуку (Top Stories, AI Mode, AI Overviews).
 
 Довідка: [Google Search Central — Preferred sources](https://developers.google.com/search/docs/appearance/preferred-sources)
 
-> Потрібен бейдж у звичайних статтях `com_content` без YOOtheme Pro? Використайте споріднений контент-плагін: [Google-Preferred-Sources](https://github.com/bshumylo/Google-Preferred-Sources). Розширення незалежні — див. [Обидва розширення разом](#обидва-розширення-разом).
-
-## Навіщо окреме розширення
-
-Коли стаття рендериться шаблоном YOOtheme Pro, рідні лейаути `com_content` не виконуються, тож автоматичні позиції контент-плагіна (`onContentAfterTitle` / `onContentBeforeDisplay` / `onContentAfterDisplay`) спрацьовують лише тоді, коли в шаблоні змаплене відповідне псевдополе. Розміщення бейджа окремим елементом явне, працює на будь-якій сторінці — не тільки на статтях — і підтримує динамічний контент.
+> Потрібен бейдж у звичайних статтях `com_content` без YOOtheme Pro? Використайте споріднений контент-плагін: [Joomla-Google-Preferred-Sources](https://github.com/bshumylo/Joomla-Google-Preferred-Sources). Розширення незалежні — див. [Обидва розширення разом](#обидва-розширення-разом).
 
 ## Можливості
 
@@ -40,6 +41,10 @@
 4. Якщо елемент не з'явився одразу, очистіть кеш YOOtheme (**Система → Очистити кеш** або видаліть `templates/yootheme/cache`).
 
 Сам плагін не має налаштувань — усе задається на елементі.
+
+## Оновлення
+
+Joomla пропонує нові випуски в **Система → Оновлення → Розширення** (натисніть **Перевірити оновлення**). Примітки до випуску відкриваються кнопкою журналу змін у **Система → Керування → Розширення**. Сервер оновлень — [`update.xml`](update.xml), примітки беруться з [`changelog.xml`](changelog.xml); обидва файли віддаються з цього репозиторію.
 
 ## Використання
 
@@ -78,6 +83,10 @@
 
 `plg_content_preferredsources` і цей плагін повністю незалежні — окремий код, окремі медіа, окремі налаштування. Якщо встановлені обидва **і** в контент-плагіна задана автоматична позиція **і** ваш шаблон YOOtheme мапить відповідне псевдополе (*After Display Title* / *Before Display Content* / *After Display Content*), бейдж може продублюватися. Або поставте в контент-плагіні автопозицію *Не виводити автоматично*, або не мапте це псевдополе.
 
+## Навіщо окреме розширення
+
+Коли стаття рендериться шаблоном YOOtheme Pro, рідні лейаути `com_content` не виконуються, тож автоматичні позиції контент-плагіна (`onContentAfterTitle` / `onContentBeforeDisplay` / `onContentAfterDisplay`) спрацьовують лише тоді, коли в шаблоні змаплене відповідне псевдополе. Розміщення бейджа окремим елементом явне, працює на будь-якій сторінці — не тільки на статтях — і підтримує динамічний контент.
+
 ## Розробка
 
 ```bash
@@ -90,6 +99,8 @@ php tests/yootheme_render_test.php /шлях/до/yootheme_j_5.x.x.zip
 # збірка інсталяційного zip у dist/
 bash build/build.sh          # або: pwsh build/build.ps1
 ```
+
+Випуски автоматизовано: надішліть тег `vX.Y.Z`, що збігається з версією в маніфесті.
 
 Інтеграційний тест розпаковує пакет YOOtheme Pro у тимчасове дерево сайту, піднімає справжній контейнер YOOtheme, реєструє елемент точно так, як це робить плагін, і рендерить реальний лейаут конструктора. Див. [tests/README.md](tests/README.md).
 
@@ -112,6 +123,16 @@ language/{en-GB,uk-UA}/…             переклади Joomla
 
 Google і логотип Google — торгові марки Google LLC. Зображення бейджа надані Google для власників сайтів, щоб просувати функцію пріоритетних джерел; тут вони включені без змін. Проєкт не пов'язаний із Google LLC чи YOOtheme GmbH і не схвалений ними.
 
+## Історія змін
+
+Див. [CHANGELOG.md](CHANGELOG.md).
+
+## Автор
+
+**Bohdan Shumylo** — [github.com/bshumylo](https://github.com/bshumylo)
+
 ## Ліцензія
 
-GNU General Public License версії 2 або пізнішої — див. [LICENSE](LICENSE).
+GNU General Public License v2.0 або пізнішої — див. [LICENSE](LICENSE).
+
+© 2026 Bohdan Shumylo
