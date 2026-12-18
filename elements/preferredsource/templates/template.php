@@ -17,6 +17,8 @@ namespace YOOtheme;
 
 use Bshumylo\Plugin\System\PreferredsourcesYootheme\BadgeHelper;
 
+\defined('_JEXEC') or die;
+
 /** @var Config $config */
 $config = app(Config::class);
 

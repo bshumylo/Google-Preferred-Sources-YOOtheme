@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>preferredsources_yootheme</element>
+        <type>plugin</type>
+        <version>1.1.0</version>
+        <addition>
+            <item>Joomla update server and changelog: updates are now offered in System - Update - Extensions, and the release notes are available from the changelog button in System - Manage - Extensions.</item>
+        </addition>
+        <change>
+            <item>The author, copyright and license block of the manifest is standardized.</item>
+            <item>CI now runs on PHP 8.1, 8.3 and 8.4 and checks that the manifest, update.xml and changelog.xml agree on the version before a release is built.</item>
+            <item>README (English and Ukrainian) restructured; the link to the companion content plugin now points to the Joomla-Google-Preferred-Sources repository.</item>
+        </change>
+        <fix>
+            <item>The two element templates now carry the standard direct-access guard.</item>
+        </fix>
+        <note>
+            <item>No functional changes to the builder element. Requires Joomla 5.0 or later and PHP 8.1 or later.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>preferredsources_yootheme</element>
+        <type>plugin</type>
+        <version>1.0.0</version>
+        <addition>
+            <item>First public release: a Google "Preferred sources" badge element for the YOOtheme Pro page builder, registered from a system plugin.</item>
+            <item>Official Google badge bundled for 17 languages, light and dark, with automatic language and color scheme matching.</item>
+            <item>Dynamic content support on the Domain and Image Alt fields; English (en-GB) and Ukrainian (uk-UA) translations.</item>
+        </addition>
+        <note>
+            <item>Requires Joomla 5.0 or later and PHP 8.1 or later.</item>
+        </note>
+    </changelog>
+</changelogs>
