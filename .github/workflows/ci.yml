@@ -73,8 +73,11 @@ jobs:
           name: plg_system_preferredsources_yootheme-php${{ matrix.php }}
           path: dist/*.zip
 
+  # Publishes a GitHub release for the manifest version when none exists yet:
+  # on a push to main after a version bump (the tag is created here), or on a
+  # pushed vX.Y.Z tag. Joomla's update server (update.xml) points at this asset.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -82,11 +85,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check whether this version is already released
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' preferredsources_yootheme.xml | head -n1)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v$version already exists, nothing to publish."
+            echo "create=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "create=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build package
+        if: steps.rel.outputs.create == 'true'
         run: bash build/build.sh
 
       - name: Create GitHub release
+        if: steps.rel.outputs.create == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: dist/*.zip
           generate_release_notes: true

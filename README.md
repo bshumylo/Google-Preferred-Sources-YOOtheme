@@ -100,7 +100,7 @@ php tests/yootheme_render_test.php /path/to/yootheme_j_5.x.x.zip
 bash build/build.sh          # or: pwsh build/build.ps1
 ```
 
-Releases are automated: push a `vX.Y.Z` tag that matches the manifest version.
+Releases are automated: when a new `<version>` reaches `main` (with `update.xml` and `changelog.xml` bumped too), CI creates the `vX.Y.Z` tag and a GitHub release with the zip. Pushing a matching `vX.Y.Z` tag works as well.
 
 The integration test unpacks the YOOtheme Pro package into a throwaway site tree, boots the genuine YOOtheme container, registers the element exactly the way the plugin does, and renders a real builder layout. See [tests/README.md](tests/README.md).
 
